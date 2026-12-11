@@ -1,0 +1,85 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+
+delegated: a simple static frontend (HTML/CSS with minimal JS, hostable anywhere). The RSVP form posts to a separate backend that is planned but not built yet (this repo is `fe`). The final framework choice stays open until the first surface is built.
+
+## Users
+
+- **Primary: wedding guests** (about 100 to 150 people, assumed). They come mostly from Italy: Genova, Cogoleto and Sardegna. They open the site from the invitation or a shared link, mostly on their phones, to:
+  - find the essential event information (date, church, schedule, directions)
+  - confirm whether they are attending (RSVP)
+  - plan travel and accommodation (especially guests from Sardegna, who need a ferry or flight and an overnight stay)
+  - find the gift list or contribution details
+- Guests range widely in age and digital confidence, from young friends to grandparents.
+- **Secondary: Francesca and Daniele**, who need accurate RSVP data (attendance, dietary needs, companions) to plan the day.
+
+## Product Purpose
+
+The wedding website of Francesca and Daniele. It gives every guest one trustworthy place for everything they need before the day, and it collects RSVPs. Success means guests confirm without phoning the couple, arrive at the right place at the right time, and get a feel for the couple from the site.
+
+## Positioning
+
+It is personal, not a template. The site is built around Francesca and Daniele's own photos and story and around Genova and Boccadasse, the place where the wedding happens. Their story runs from a proposal in New York, made while Francesca was pregnant, to a wedding in Boccadasse with their son.
+
+## Operating Context
+
+- Guests often arrive from the printed/digital "Save the Date" card (`material/wedding-invitation-card.jpg`), which reads "Save the Date · FRANCESCA E DANIELE · 17.07.2027".
+- Mobile-first: guests use phones, on the move and outdoors; some are older readers.
+- Guests come back to the site several times: first to RSVP, then for logistics in the weeks before, then for directions on the day itself.
+
+## Capabilities and Constraints
+
+- **Language:** Italian only.
+- **Event facts (confirmed):**
+  - Date: sabato 17 luglio 2027.
+  - Ceremony: a Christian (church) wedding at the Chiesa di Sant'Antonio in Boccadasse, Genova.
+  - Guest count: about 100 to 150 (assumed).
+- **Required sections:**
+  - event information
+  - RSVP form
+  - travel and accommodation
+  - gift registry / contribution
+- **RSVP:** the frontend submits to the couple's own backend API (planned, contract not defined yet).
+- **Open decisions (do not invent):**
+  - ceremony time
+  - reception venue and schedule
+  - dress code
+  - RSVP fields and deadline
+  - accommodation recommendations
+  - gift registry type and IBAN/details
+  - domain and hosting
+  - backend API contract
+
+## Brand Commitments
+
+- Names are written "Francesca e Daniele" (Italian "e", as on the invitation).
+- The invitation is **not binding**, but it hints at the style the couple likes: a black-and-white photograph, a handwritten script for "Save the Date", widely letter-spaced capitals for the names, and a dotted date (17.07.2027). Treat it as a taste reference, not a system to copy.
+
+## Evidence on Hand
+
+- `../material/wedding-invitation-card.jpg`: the Save the Date card.
+- `../material/photos/`: 18 couple photos. The set is incomplete and more have been requested. The folder mixes:
+  - professional shots (`SAO*`, `eDSC_*`, `DSC_8420`): mostly portrait and some landscape, colour and B&W, from weddings they attended as guests
+  - phone photos (`IMG_*`): landscape, including Genova seaside settings
+  - Originals are 4 to 17 MB and must be resized and compressed before use on the web.
+- Some photos (e.g. `IMG_2625`) include their son. Whether and how prominently he may appear on a public site is still to be confirmed with the couple.
+- **Story facts (confirmed):** Daniele proposed to Francesca in New York while she was pregnant with their son. The Save the Date photo was taken there, on the Brooklyn waterfront facing the Manhattan skyline. The son's name and the full written story have not been provided.
+- No written couple story, FAQ, schedule, accommodation list or gift details exist yet. Do not fabricate them; use clearly marked placeholders.
+
+## Product Principles
+
+1. **Information before ornament.** A guest must find the date, place, time and RSVP within seconds on a phone.
+2. **Personal, never generic.** Their photos, their city and their words carry the site. No stock imagery or template filler.
+3. **Readable for every guest.** Grandparents and young friends alike must manage to read, navigate and RSVP without help.
+4. **Truthful placeholders.** Unknown details are marked as "da definire", never invented.
+
+## Accessibility & Inclusion
+
+Target WCAG 2.2 AA. Use generous text sizes and contrast for older guests, large touch targets, and a simple RSVP form that works with screen readers and gives clear error messages in Italian.
