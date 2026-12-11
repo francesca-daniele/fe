@@ -8,7 +8,10 @@ web
 
 ## Stack
 
-delegated: a simple static frontend (HTML/CSS with minimal JS, hostable anywhere). The RSVP form posts to a separate backend that is planned but not built yet (this repo is `fe`). The final framework choice stays open until the first surface is built.
+- **Framework:** SvelteKit (Svelte), building a fully static site with `@sveltejs/adapter-static`. Every page is prerendered and there is no SSR and no server routes, by the user's choice.
+- **Hosting:** Cloudflare's CDN (static assets).
+- **RSVP:** client-side. The prerendered RSVP page talks to the couple's separate backend (planned, not built yet; this repo is `fe`) through browser `fetch` calls.
+- **Open decision:** where the backend's API lives and how guests authenticate. The preferred setup is a subdomain of the site's domain (e.g. `api.<domain>`), so session cookies stay same-site; this needs CORS with credentials.
 
 ## Users
 
@@ -46,21 +49,28 @@ It is personal, not a template. The site is built around Francesca and Daniele's
   - RSVP form
   - travel and accommodation
   - gift registry / contribution
-- **RSVP:** the frontend submits to the couple's own backend API (planned, contract not defined yet).
+- **Site structure:** the home page is a hub. It welcomes guests and links to dedicated pages (program, RSVP, travel and accommodation, gifts).
+- **Launch phase:** the site launches as a "save the date". The RSVP opens later, once the backend exists.
+- **RSVP:** sits behind guest authentication, provided by the couple's own backend (planned, contract not defined yet).
+  - The home page shows only an entry point (button or card) to it.
+  - After logging in, a guest confirms or declines on a dedicated page.
+  - The guest also gives the number of attendees, food intolerances and the number of children.
 - **Open decisions (do not invent):**
   - ceremony time
   - reception venue and schedule
   - dress code
-  - RSVP fields and deadline
+  - RSVP deadline and any further fields
+  - how guests log in (personal code, link, email…)
   - accommodation recommendations
   - gift registry type and IBAN/details
-  - domain and hosting
+  - domain
   - backend API contract
 
 ## Brand Commitments
 
 - Names are written "Francesca e Daniele" (Italian "e", as on the invitation).
 - The invitation is **not binding**, but it hints at the style the couple likes: a black-and-white photograph, a handwritten script for "Save the Date", widely letter-spaced capitals for the names, and a dotted date (17.07.2027). Treat it as a taste reference, not a system to copy.
+- **Chosen direction (2026-12-11):** the classic wedding-site look, played straight. It is a white page with script and spaced capitals and black-and-white photography. The craft bar is Zola and Withjoy at their most refined: clean, practical and clearly navigable. Use no quirky or concept-driven treatment.
 
 ## Evidence on Hand
 
