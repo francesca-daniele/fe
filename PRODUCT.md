@@ -69,8 +69,8 @@ It is personal, not a template. The site is built around Francesca and Daniele's
   - professional shots (`SAO*`, `eDSC_*`, `DSC_8420`): mostly portrait and some landscape, colour and B&W, from weddings they attended as guests
   - phone photos (`IMG_*`): landscape, including Genova seaside settings
   - Originals are 4 to 17 MB and must be resized and compressed before use on the web.
-- Some photos (e.g. `IMG_2625`) include their son. Whether and how prominently he may appear on a public site is still to be confirmed with the couple.
-- **Story facts (confirmed):** Daniele proposed to Francesca in New York while she was pregnant with their son. The Save the Date photo was taken there, on the Brooklyn waterfront facing the Manhattan skyline. The son's name and the full written story have not been provided.
+- Some photos (e.g. `IMG_2625`) include their son, Filippo. **Open decision (postponed):** whether and how Filippo may appear on the public site, in photos or by name. Until it is decided, do not feature his photos or name.
+- **Story facts (confirmed):** Daniele proposed to Francesca in New York while she was pregnant with Filippo. The Save the Date photo was taken there, on the Brooklyn waterfront facing the Manhattan skyline. The full written story has not been provided.
 - No written couple story, FAQ, schedule, accommodation list or gift details exist yet. Do not fabricate them; use clearly marked placeholders.
 
 ## Product Principles
