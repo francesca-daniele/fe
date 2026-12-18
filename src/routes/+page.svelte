@@ -1,12 +1,11 @@
 <script lang="ts">
 	import CalendarButton from '#lib/components/CalendarButton.svelte';
 	import Countdown from '#lib/components/Countdown.svelte';
-	import { church, couple, dateLabel, dateLong, nav } from '#lib/wedding.ts';
+	import { ceremonyTime, church, couple, dateLabel, dateLong, dinner, nav } from '#lib/wedding.ts';
 
 	const descriptions: Record<string, string> = {
 		'/storia': 'Come siamo arrivati fin qui, da New York a Boccadasse.',
-		'/programma': 'Cerimonia, festa e orari della giornata.',
-		'/viaggio': 'Come arrivare a Genova e dove dormire.',
+		'/programma': `Cerimonia alle ${ceremonyTime}, poi la cena a ${dinner.name}.`,
 		'/lista-nozze': 'Per chi desidera farci un regalo.',
 		'/rsvp': 'Confermate la vostra presenza con i vostri dati di invito.'
 	};
@@ -18,7 +17,7 @@
 	<title>{couple} · {dateLabel}</title>
 	<meta
 		name="description"
-		content="Francesca e Daniele si sposano {dateLong} nella Chiesa di Sant'Antonio a Boccadasse, Genova."
+		content="Francesca e Daniele si sposano {dateLong} alle {ceremonyTime} nella Chiesa di Sant'Antonio a Boccadasse, Genova."
 	/>
 </svelte:head>
 
@@ -27,8 +26,8 @@
 		<enhanced:img
 			class="photo"
 			src="#lib/assets/photos/new-york.jpg"
-			alt="Daniele, accovacciato con la macchina fotografica, ritrae Francesca sul lungofiume di New York, con lo skyline di Manhattan alle spalle."
-			sizes="(min-width: 62rem) 50vw, 100vw"
+			alt="A New York, sul lungofiume davanti allo skyline di Manhattan, Daniele in ginocchio con l'anello chiede a Francesca di sposarlo, e lei si copre il viso per l'emozione."
+			sizes="(min-width: 75rem) 55vw, (min-width: 62rem) 50vw, 100vw"
 			fetchpriority="high"
 			loading="eager"
 		/>
@@ -41,11 +40,16 @@
 		</h1>
 		<p class="date caps"><time datetime="2027-07-17">{dateLabel}</time></p>
 		<p class="where">
-			Sabato ·
+			Sabato · ore {ceremonyTime}<br />
 			<a href={church.mapsUrl} target="_blank" rel="noopener noreferrer"
 				>{church.name}<span class="visually-hidden"> (apre la mappa)</span></a
-			><br />
-			{church.place}
+			>, {church.place}
+		</p>
+		<p class="dinner">
+			A seguire, cena a
+			<a href={dinner.mapsUrl} target="_blank" rel="noopener noreferrer"
+				>{dinner.name}<span class="visually-hidden"> (apre la mappa)</span></a
+			>
 		</p>
 		<div class="actions">
 			<CalendarButton />
@@ -149,7 +153,8 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 55% 62%;
+		/* Keeps both people in frame whichever way the photo is cropped. */
+		object-position: 44% 30%;
 	}
 
 	.hero-text {
@@ -187,8 +192,15 @@
 		animation: settle 700ms var(--ease-out) 490ms both;
 	}
 
-	.where a {
+	.where a,
+	.dinner a {
 		color: var(--ink);
+	}
+
+	.dinner {
+		color: var(--ink-soft);
+		line-height: 1.5;
+		animation: settle 700ms var(--ease-out) 520ms both;
 	}
 
 	.actions {
@@ -403,34 +415,25 @@
 	}
 
 	@media (min-width: 62rem) {
+		/*
+		 * Full-bleed split: the photo fills the first screen's full height, flush left.
+		 * The hero is never taller than 2.5x the photo column's width, so at most about
+		 * half of the photo's width is cropped and, with object-position 44%, both people
+		 * (25%-69% of the photo's width) always stay in frame.
+		 */
 		.hero {
-			grid-template-columns: 1fr 1fr;
+			--photo-col: 50vw;
+
+			grid-template-columns: var(--photo-col) 1fr;
 			grid-template-rows: none;
-			/* Wider than the rest of the page so the photo can grow on large screens. */
-			max-width: 90rem;
-			padding: var(--space-m);
+			max-width: none;
+			height: min(calc(100svh - var(--header-h)), calc(var(--photo-col) * 2.5));
+			min-height: 34rem;
 		}
 
-		/*
-		 * The frame keeps the photo's own proportions, so it never crops sideways and both
-		 * people stay in frame at any screen size. Its height is capped by the screen height.
-		 * Update --photo-w / --photo-h if the hero photo is replaced.
-		 */
 		.hero-photo {
-			--photo-w: 946;
-			--photo-h: 1116;
-			--max-photo-h: calc(100svh - var(--header-h) - 2 * var(--space-m));
-
-			justify-self: end;
-			align-self: center;
-			width: min(100%, calc(var(--max-photo-h) * var(--photo-w) / var(--photo-h)));
 			height: auto;
 			min-height: 0;
-			aspect-ratio: var(--photo-w) / var(--photo-h);
-		}
-
-		.hero-photo :global(img) {
-			object-position: 50% 50%;
 		}
 
 		.hero-text {
@@ -453,7 +456,7 @@
 
 	@media (min-width: 75rem) {
 		.hero {
-			grid-template-columns: 11fr 9fr;
+			--photo-col: 55vw;
 		}
 	}
 </style>

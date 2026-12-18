@@ -4,6 +4,6 @@
 
 <PageInPreparation
 	title="Programma"
-	intro="Ci sposiamo sabato 17 luglio 2027 nella Chiesa di Sant'Antonio, a Boccadasse. Gli orari e il luogo della festa sono ancora da definire."
-	upcoming={['Orario della cerimonia', 'Luogo e orari della festa', 'Indicazioni sul dress code']}
+	intro="Ci sposiamo sabato 17 luglio 2027 alle 15:30 nella Chiesa di Sant'Antonio, a Boccadasse. A seguire, la cena a Villa Passo d'Oro."
+	upcoming={["Orario della cena", "Come arrivare a Villa Passo d'Oro", 'Indicazioni sul dress code']}
 />
