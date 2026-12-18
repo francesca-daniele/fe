@@ -14,7 +14,9 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// Fully static output for Cloudflare's CDN: every route is prerendered, no SSR at runtime.
-			adapter: adapter({ precompress: false, strict: true })
+			adapter: adapter({ precompress: false, strict: true }),
+			// 404.html is served at any URL depth, so asset URLs must be absolute rather than relative.
+			paths: { relative: false }
 		})
 	]
 });
