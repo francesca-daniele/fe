@@ -61,11 +61,15 @@
 <section class="story" aria-labelledby="story-title">
 	<div class="story-text">
 		<h2 id="story-title" class="script section-title">La nostra storia</h2>
+		<!-- Excerpt of the couple's own words, from material/la-nostra-storia.md. -->
 		<p>
-			Daniele ha chiesto a Francesca di sposarlo a New York, davanti allo skyline di Manhattan.
-			Il 17 luglio 2027 ci diremo sì a Boccadasse, e vorremmo farlo con voi.
+			La nostra storia inizia nel 2022, in un luogo e in un momento in cui nessuno dei due avrebbe
+			immaginato che sarebbe successo qualcosa di così speciale: tra le scrivanie di un ufficio.
 		</p>
-		<p class="muted">Il resto ve lo raccontiamo presto.</p>
+		<p>
+			Tra le mille luci della città di New York abbiamo deciso di condividere il resto della nostra
+			vita insieme.
+		</p>
 		<a class="more label" href="/storia">Leggi la nostra storia</a>
 	</div>
 

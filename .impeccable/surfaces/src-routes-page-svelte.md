@@ -13,7 +13,7 @@ related_targets: []
 - **Primary action:** "Aggiungi al calendario" (Google Calendar link + downloadable .ics for Apple/Outlook).
 - **Hub:** Storia, Programma, Lista nozze, RSVP (no travel section: guests are local). RSVP shows "Apre presto" and is not clickable until the backend exists. Pages that are not written yet exist as honest "in preparazione" pages, never dead links.
 - **Constraints:** Italian only; WCAG 2.2 AA; large text for older guests; SvelteKit + adapter-static, fully prerendered, Cloudflare CDN; images via @sveltejs/enhanced-img; fonts self-hosted via @fontsource.
-- **Truth:** undecided facts show "da definire"; story copy is a placeholder for the couple; no photos or name of Filippo for now.
+- **Truth:** undecided facts show "da definire"; the story excerpt is the couple's own text from `material/la-nostra-storia.md`; Filippo may be named but never shown in photos.
 - **Pending assets:** a true full-resolution New York photo (the current one is a 1440×1988 WhatsApp copy, slightly soft on very large screens).
 - **Craft bar:** Zola and Withjoy at their most refined.
 
@@ -30,4 +30,4 @@ Signature interaction: the calendar button opens a small inline menu (Google Cal
 
 ## Open decisions (do not invent)
 
-Dinner start time, dress code, RSVP deadline, gift details, whether the couple's story text (which names Filippo) may be published, domain.
+Dinner start time, dress code, RSVP deadline, gift details, domain.

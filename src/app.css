@@ -151,6 +151,7 @@ a {
 	font: 500 0.9375rem/1.2 var(--font-body);
 	text-transform: uppercase;
 	letter-spacing: 0.16em;
+	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
 	transition:
