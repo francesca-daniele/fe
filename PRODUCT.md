@@ -9,7 +9,7 @@ web
 ## Stack
 
 - **Framework:** SvelteKit (Svelte), building a fully static site with `@sveltejs/adapter-static`. Every page is prerendered and there is no SSR and no server routes, by the user's choice.
-- **Hosting:** Cloudflare's CDN (static assets).
+- **Hosting:** Cloudflare Workers static assets (free tier), deployed by GitHub Actions with Wrangler: pushes to `main` go to production and pull requests get a preview URL. The site lives on a free `workers.dev` URL until a domain is chosen, and is kept out of search engines (robots.txt, noindex meta, `X-Robots-Tag`).
 - **RSVP:** client-side. The prerendered RSVP page talks to the couple's separate backend (planned, not built yet; this repo is `fe`) through browser `fetch` calls.
 - **Open decision:** where the backend's API lives and how guests authenticate. The preferred setup is a subdomain of the site's domain (e.g. `api.<domain>`), so session cookies stay same-site; this needs CORS with credentials.
 
