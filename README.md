@@ -24,3 +24,4 @@ Repository settings the workflow needs:
 - variable `CLOUDFLARE_ACCOUNT_ID`: not secret
 
 Keep `compatibility_date` in `wrangler.jsonc` no later than the installed `workerd` supports, or `wrangler dev` refuses to start.
+
